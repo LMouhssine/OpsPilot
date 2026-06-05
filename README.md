@@ -19,7 +19,7 @@ The MVP focuses on a practical platform for engineering teams:
 
 ## Current Status
 
-This repository starts with the project foundation: documentation, architecture decisions, and repository standards. Backend, frontend, local runtime, CI/CD, infrastructure, observability, and portfolio polish are delivered incrementally through feature branches and pull requests.
+Implemented so far: repository foundation, Spring Boot backend MVP, Next.js dashboard, Docker Compose local stack, CI/security workflows, and local Prometheus/Grafana assets. Kubernetes, Helm, Terraform, observability documentation, and deployment security hardening are being delivered through the current infra phase.
 
 ## Planned Stack
 
@@ -86,14 +86,14 @@ scripts/          Local automation scripts
 
 ## Local Development
 
-The final MVP is intended to run locally with:
+Run the local stack with:
 
 ```bash
 make setup
 make docker-up
 ```
 
-During early phases, Make targets may report that a subsystem is not implemented yet. The Makefile is kept as the stable entry point for developers and reviewers.
+The stack starts PostgreSQL, Redis, RabbitMQ, the backend, the frontend, Prometheus, and Grafana.
 
 ## Commands
 
@@ -133,7 +133,7 @@ See [SECURITY.md](SECURITY.md) and [docs/security/threat-model.md](docs/security
 
 OpsPilot exposes operational signals through Spring Boot Actuator, Micrometer, Prometheus-compatible metrics, structured application logs, and Grafana dashboards.
 
-See [docs/architecture/observability.md](docs/architecture/observability.md) once the observability phase is delivered.
+See [docs/architecture/observability.md](docs/architecture/observability.md).
 
 ## Screenshots
 

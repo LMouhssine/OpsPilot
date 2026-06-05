@@ -1,0 +1,84 @@
+replicaCount:
+  backend: 2
+  frontend: 2
+
+backend:
+  image:
+    repository: opspilot-backend
+    tag: local
+    pullPolicy: IfNotPresent
+  service:
+    port: 8080
+  env:
+    SERVER_PORT: "8080"
+    DB_URL: "jdbc:postgresql://postgres:5432/opspilot"
+    DB_USERNAME: "opspilot"
+    REDIS_HOST: "redis"
+    REDIS_PORT: "6379"
+    RABBITMQ_HOST: "rabbitmq"
+    RABBITMQ_PORT: "5672"
+    RABBITMQ_USERNAME: "opspilot"
+    AI_PROVIDER: "fake"
+    CORS_ALLOWED_ORIGIN_PATTERNS: "https://opspilot.example.com,http://localhost:3000"
+    OTEL_SERVICE_NAME: "opspilot-backend"
+    OTEL_EXPORTER_OTLP_ENDPOINT: ""
+  secrets:
+    create: false
+    existingSecret: ""
+    data: {}
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+frontend:
+  image:
+    repository: opspilot-frontend
+    tag: local
+    pullPolicy: IfNotPresent
+  service:
+    port: 3000
+  env:
+    NEXT_PUBLIC_API_BASE_URL: "https://opspilot-api.example.com"
+  resources:
+    requests:
+      cpu: 150m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: opspilot.example.com
+      paths:
+        - path: /
+          service: frontend
+        - path: /api
+          service: backend
+        - path: /swagger-ui
+          service: backend
+        - path: /v3/api-docs
+          service: backend
+  tls: []
+
+prometheus:
+  scrape: true
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL

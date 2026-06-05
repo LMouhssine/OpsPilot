@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opspilot-config
+  labels:
+    app.kubernetes.io/part-of: opspilot
+data:
+  SERVER_PORT: "8080"
+  DB_URL: "jdbc:postgresql://postgres:5432/opspilot"
+  DB_USERNAME: "opspilot"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  RABBITMQ_HOST: "rabbitmq"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USERNAME: "opspilot"
+  AI_PROVIDER: "fake"
+  CORS_ALLOWED_ORIGIN_PATTERNS: "https://opspilot.example.com,http://localhost:3000"
+  NEXT_PUBLIC_API_BASE_URL: "https://opspilot-api.example.com"
+  OTEL_SERVICE_NAME: "opspilot-backend"
+  OTEL_EXPORTER_OTLP_ENDPOINT: ""
