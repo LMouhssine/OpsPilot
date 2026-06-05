@@ -2,8 +2,10 @@ package com.opspilot.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -55,7 +57,20 @@ class ApiIntegrationTest {
     @Test
     void exposesHealthEndpoint() throws Exception {
         mockMvc.perform(get("/api/health"))
-            .andExpect(status().isOk());
+            .andExpect(status().isOk())
+            .andExpect(header().string("X-Frame-Options", "DENY"))
+            .andExpect(header().string("Referrer-Policy", "no-referrer"))
+            .andExpect(header().string("Permissions-Policy", "camera=(), geolocation=(), microphone=()"))
+            .andExpect(header().exists("Content-Security-Policy"));
+    }
+
+    @Test
+    void allowsConfiguredLocalCorsOrigin() throws Exception {
+        mockMvc.perform(options("/api/services")
+                .header("Origin", "http://localhost:3000")
+                .header("Access-Control-Request-Method", "GET"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:3000"));
     }
 
     @Test
