@@ -1,5 +1,10 @@
 # OpsPilot
 
+[![CI](https://github.com/LMouhssine/OpsPilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LMouhssine/OpsPilot/actions/workflows/ci.yml)
+[![Security](https://github.com/LMouhssine/OpsPilot/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/LMouhssine/OpsPilot/actions/workflows/security.yml)
+[![Infrastructure](https://github.com/LMouhssine/OpsPilot/actions/workflows/terraform.yml/badge.svg?branch=main)](https://github.com/LMouhssine/OpsPilot/actions/workflows/terraform.yml)
+[![Docs](https://github.com/LMouhssine/OpsPilot/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/LMouhssine/OpsPilot/actions/workflows/docs.yml)
+
 OpsPilot is a cloud-native B2B incident management and lightweight FinOps platform built as a professional portfolio project.
 
 The project demonstrates how to design, document, test, secure, observe, and operate a realistic SaaS product with a modular monolith architecture, a modern frontend, and production-minded DevOps practices.
@@ -19,7 +24,9 @@ The MVP focuses on a practical platform for engineering teams:
 
 ## Current Status
 
-Implemented so far: repository foundation, Spring Boot backend MVP, Next.js dashboard, Docker Compose local stack, CI/security workflows, and local Prometheus/Grafana assets. Kubernetes, Helm, Terraform, observability documentation, and deployment security hardening are being delivered through the current infra phase.
+Implemented: repository foundation, Spring Boot backend MVP, Next.js dashboard, Docker Compose local stack, CI/security workflows, Kubernetes manifests, Helm chart, Terraform validation skeleton, Prometheus/Grafana local observability, and deployment security hardening.
+
+Authentication is intentionally simulated through request headers for the MVP. The external AI provider is optional and disabled by default; local and test flows use deterministic fake AI output.
 
 ## Planned Stack
 
@@ -95,6 +102,14 @@ make docker-up
 
 The stack starts PostgreSQL, Redis, RabbitMQ, the backend, the frontend, Prometheus, and Grafana.
 
+Local URLs:
+
+- Frontend: `http://localhost:3000`
+- Backend health: `http://localhost:8080/api/health`
+- OpenAPI UI: `http://localhost:8080/swagger-ui.html`
+- Prometheus: `http://localhost:9090`
+- Grafana: `http://localhost:3001`
+
 ## Commands
 
 ```bash
@@ -137,18 +152,32 @@ See [docs/architecture/observability.md](docs/architecture/observability.md).
 
 ## Screenshots
 
-Screenshots will be added after the frontend is implemented and verified locally. Until then, this section intentionally contains no fake product images.
+Captured from the local Docker Compose stack.
+
+![OpsPilot operations dashboard](docs/assets/screenshots/dashboard.png)
+
+![OpsPilot incidents page](docs/assets/screenshots/incidents.png)
+
+![OpsPilot FinOps page](docs/assets/screenshots/finops.png)
 
 ## Roadmap
 
-- Repository foundation and architecture documentation
-- Backend MVP with core SaaS domains
-- Frontend dashboard
-- Docker Compose local environment
-- CI/CD and security scanning
-- Kubernetes, Helm, Terraform examples
-- Observability dashboards
-- Portfolio polish, screenshots, labels, roadmap issues, and branch protection
+- [x] Repository foundation and architecture documentation
+- [x] Backend MVP with core SaaS domains
+- [x] Frontend dashboard
+- [x] Docker Compose local environment
+- [x] CI/CD and security scanning
+- [x] Kubernetes, Helm, Terraform examples
+- [x] Observability dashboards and documentation
+- [x] Portfolio screenshots and roadmap labels/issues
+
+Future roadmap issues:
+
+- [Replace simulated auth with OIDC](https://github.com/LMouhssine/OpsPilot/issues/23)
+- [Add production observability alerts](https://github.com/LMouhssine/OpsPilot/issues/24)
+- [Deepen incident response workflows](https://github.com/LMouhssine/OpsPilot/issues/25)
+- [Add RabbitMQ notification worker](https://github.com/LMouhssine/OpsPilot/issues/26)
+- [Publish deployment images and overlays](https://github.com/LMouhssine/OpsPilot/issues/27)
 
 ## License
 
