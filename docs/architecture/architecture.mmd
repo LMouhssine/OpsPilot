@@ -1,0 +1,24 @@
+flowchart LR
+  reviewer["Reviewer / operator"] --> web["Next.js dashboard"]
+  web --> api["Spring Boot API"]
+
+  subgraph backend["Modular monolith"]
+    api --> identity["identity"]
+    api --> orgs["organizations"]
+    api --> services["services"]
+    api --> incidents["incidents"]
+    api --> alerts["alerts"]
+    api --> finops["finops"]
+    api --> assistant["ai"]
+    api --> audit["audit"]
+  end
+
+  api --> db[("PostgreSQL")]
+  api --> cache[("Redis")]
+  api --> broker["RabbitMQ"]
+  assistant --> fake["Fake AI provider"]
+  assistant -. optional .-> external["OpenAI-compatible provider"]
+
+  api --> actuator["Actuator metrics"]
+  actuator --> prometheus["Prometheus"]
+  prometheus --> grafana["Grafana"]
