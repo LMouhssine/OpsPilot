@@ -20,6 +20,7 @@ Thumbs.db
 # Logs
 *.log
 logs/
+*.tsbuildinfo
 
 # Java / Maven
 target/
