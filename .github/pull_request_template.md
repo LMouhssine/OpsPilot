@@ -1,6 +1,8 @@
+# Pull Request
+
 ## Summary
 
-- 
+<!-- Briefly describe the change. -->
 
 ## Checks
 
@@ -10,4 +12,4 @@
 - [ ] Security and tenant-isolation impact was considered
 
 ## Notes
-
+<!-- Add rollout notes, screenshots, or follow-up context when useful. -->

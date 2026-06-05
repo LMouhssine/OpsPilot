@@ -14,25 +14,28 @@ help:
 	@printf "  make logs        Tail Docker Compose logs\n"
 
 setup:
-	@printf "Setup target will install dependencies once apps/backend and apps/frontend are implemented.\n"
+	cd apps/frontend && npm ci
+	cd apps/backend && mvn -B -DskipTests package
 
 dev:
-	@printf "Dev target will run local app processes once the MVP is implemented.\n"
+	docker compose up --build
 
 test:
-	@printf "Test target will run backend and frontend checks once the MVP is implemented.\n"
+	cd apps/backend && mvn test
+	cd apps/frontend && npm run test
 
 lint:
-	@printf "Lint target will run static checks once the MVP is implemented.\n"
+	cd apps/frontend && npm run lint
 
 build:
-	@printf "Build target will build apps once the MVP is implemented.\n"
+	cd apps/backend && mvn -B package
+	cd apps/frontend && npm run build
 
 docker-up:
-	@printf "Docker Compose stack will be available after the local-dev phase.\n"
+	docker compose up --build -d
 
 docker-down:
-	@printf "Docker Compose stack will be available after the local-dev phase.\n"
+	docker compose down
 
 logs:
-	@printf "Docker Compose logs will be available after the local-dev phase.\n"
+	docker compose logs -f
