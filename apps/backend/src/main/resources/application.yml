@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: opspilot-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/opspilot}
+    username: ${DB_USERNAME:opspilot}
+    password: ${DB_PASSWORD:opspilot}
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:opspilot}
+    password: ${RABBITMQ_PASSWORD:opspilot}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+opspilot:
+  security:
+    default-organization-id: 00000000-0000-0000-0000-000000000001
+    default-user-email: admin@demo.opspilot.local
+    default-user-role: ADMIN
+  ai:
+    provider: ${AI_PROVIDER:fake}
+    openai-compatible:
+      base-url: ${AI_BASE_URL:}
+      api-key: ${AI_API_KEY:}
