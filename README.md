@@ -5,15 +5,15 @@
 [![Infrastructure](https://github.com/LMouhssine/OpsPilot/actions/workflows/terraform.yml/badge.svg?branch=main)](https://github.com/LMouhssine/OpsPilot/actions/workflows/terraform.yml)
 [![Docs](https://github.com/LMouhssine/OpsPilot/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/LMouhssine/OpsPilot/actions/workflows/docs.yml)
 
-OpsPilot is a cloud-native B2B incident management and lightweight FinOps platform built as a professional portfolio project.
+OpsPilot is a cloud-native B2B incident management and lightweight FinOps platform.
 
-The project demonstrates how to design, document, test, secure, observe, and operate a realistic SaaS product with a modular monolith architecture, a modern frontend, and production-minded DevOps practices.
+The project demonstrates product-grade engineering across backend domain design, frontend operations workflows, automated delivery, security hygiene, observability, and cloud-native deployment patterns.
 
 ## Why This Project Exists
 
-OpsPilot is designed to be reviewed by recruiters, tech leads, CTOs, and engineering managers. It is intentionally built like a real engineering project: clear architecture, small pull requests, automated checks, security hygiene, infrastructure examples, and documentation that explains trade-offs.
+OpsPilot is built as a realistic engineering system, not a toy demo. It emphasizes clear architecture, strong domain boundaries, automated checks, security controls, infrastructure examples, and documentation that explains technical trade-offs.
 
-The MVP focuses on a practical platform for engineering teams:
+The MVP focuses on practical operations workflows:
 
 - Monitor internal services and their health status.
 - Manage incidents from creation to resolution.
@@ -169,7 +169,7 @@ Captured from the local Docker Compose stack.
 - [x] CI/CD and security scanning
 - [x] Kubernetes, Helm, Terraform examples
 - [x] Observability dashboards and documentation
-- [x] Portfolio screenshots and roadmap labels/issues
+- [x] Product screenshots and roadmap labels/issues
 
 Future roadmap issues:
 
@@ -181,7 +181,7 @@ Future roadmap issues:
 
 ## License
 
-This project is publicly visible for portfolio, evaluation, educational review, and recruitment purposes only. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE) for usage terms.
 
 ## Author
 

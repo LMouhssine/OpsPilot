@@ -1,6 +1,6 @@
 # OpsPilot Architecture Overview
 
-OpsPilot is designed as a modular monolith. This keeps the MVP deployable as one application while still making domain boundaries explicit enough to discuss in a professional architecture review.
+OpsPilot is designed as a modular monolith. This keeps the MVP deployable as one application while making domain boundaries explicit and enforceable.
 
 ## Context
 
@@ -8,7 +8,7 @@ The product supports engineering teams that need a small platform for service mo
 
 ## Main Runtime Components
 
-- Next.js dashboard for operators and engineering managers.
+- Next.js dashboard for operators and engineering teams.
 - Spring Boot API for domain logic and REST endpoints.
 - PostgreSQL for durable business data.
 - Redis for cache-ready infrastructure and future ephemeral coordination.
@@ -34,4 +34,4 @@ Most business records belong to one organization. Every API endpoint that return
 
 ## Deployment Shape
 
-The MVP is packaged with Docker Compose for local review. Kubernetes manifests, Helm chart, and Terraform examples document how the platform can be deployed in a cloud-native environment without applying any real cloud resources by default.
+The MVP is packaged with Docker Compose for local operation. Kubernetes manifests, Helm chart, and Terraform examples document how the platform can be deployed in a cloud-native environment without applying any real cloud resources by default.

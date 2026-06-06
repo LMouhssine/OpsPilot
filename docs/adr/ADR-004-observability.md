@@ -10,7 +10,7 @@ OpsPilot is an operations-focused product. It should demonstrate that the platfo
 
 ## Decision
 
-Expose application metrics through Spring Boot Actuator and Micrometer, scrape them with Prometheus, and provide Grafana dashboard provisioning for local review. Use structured application logs suitable for local Docker and future Loki integration.
+Expose application metrics through Spring Boot Actuator and Micrometer, scrape them with Prometheus, and provide Grafana dashboard provisioning for local operation. Use structured application logs suitable for local Docker and future Loki integration.
 
 ## Consequences
 

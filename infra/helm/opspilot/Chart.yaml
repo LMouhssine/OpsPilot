@@ -1,6 +1,6 @@
 apiVersion: v2
 name: opspilot
-description: Cloud-agnostic Helm chart for the OpsPilot portfolio platform
+description: Cloud-agnostic Helm chart for the OpsPilot platform
 type: application
 version: 0.1.0
 appVersion: "0.1.0"
