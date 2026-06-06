@@ -22,7 +22,7 @@ The MVP uses request headers instead of a real identity provider:
 - `X-User-Email`: current user email.
 - `X-User-Role`: one of `ADMIN`, `DEVOPS`, `DEVELOPER`, `VIEWER`.
 
-If headers are omitted, the API uses seeded demo values suitable for local review.
+If headers are omitted, the API uses seeded demo values suitable for local development.
 
 ## Local Run
 

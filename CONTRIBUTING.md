@@ -1,6 +1,6 @@
 # Contributing
 
-OpsPilot is a portfolio project maintained by Mouhssine Lakhili. Contributions are not actively solicited, but the repository follows a professional workflow so reviewers can evaluate the engineering process.
+OpsPilot is maintained by Mouhssine Lakhili. Contributions are not actively solicited, but the repository follows a professional workflow with focused branches, pull requests, automated checks, and documented trade-offs.
 
 ## Workflow
 

@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The repository is hosted on GitHub and should show a professional portfolio workflow. Checks must be visible to reviewers and tied to pull requests.
+The repository is hosted on GitHub and should enforce a professional delivery workflow. Checks must be visible, repeatable, and tied to pull requests.
 
 ## Decision
 
@@ -14,6 +14,6 @@ Use GitHub Actions for pull request checks, security scanning, release automatio
 
 ## Consequences
 
-- Reviewers can inspect real workflow runs.
+- Workflow runs provide an auditable delivery trail.
 - CI configuration stays close to the code.
 - Branch protection can require the main checks once they exist.

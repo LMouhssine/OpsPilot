@@ -2,7 +2,7 @@
 
 OpsPilot exposes platform signals through Spring Boot Actuator, Micrometer, and
 Prometheus-compatible metrics. The local stack provisions Prometheus and Grafana
-for review, while Kubernetes and Helm examples carry scrape annotations for the
+for local operation, while Kubernetes and Helm examples carry scrape annotations for the
 backend.
 
 ## Local Stack

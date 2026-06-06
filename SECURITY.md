@@ -1,6 +1,6 @@
 # Security Policy
 
-OpsPilot is a portfolio project, but it is built with production-style security expectations.
+OpsPilot is maintained with production-style security expectations.
 
 ## Supported Version
 

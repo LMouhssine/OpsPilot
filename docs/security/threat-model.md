@@ -2,7 +2,7 @@
 
 ## Scope
 
-This document covers the OpsPilot MVP: a local-first portfolio SaaS with simulated authentication, organization-based tenant isolation, incident management, alerting, FinOps, AI assistant output, and audit logs.
+This document covers the OpsPilot MVP: a local-first SaaS with simulated authentication, organization-based tenant isolation, incident management, alerting, FinOps, AI assistant output, and audit logs.
 
 ## Assets
 
@@ -39,7 +39,7 @@ This document covers the OpsPilot MVP: a local-first portfolio SaaS with simulat
 
 - Browser to frontend: public UI traffic, no real identity provider in the MVP.
 - Frontend to backend: simulated identity headers are trusted only for local
-  portfolio review.
+  development and demo usage.
 - Backend to data stores: PostgreSQL, Redis, and RabbitMQ credentials must be
   supplied by environment variables or Kubernetes secrets outside Git.
 - Backend to AI provider: disabled by default; optional provider credentials are
